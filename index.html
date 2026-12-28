@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPFIA — Richmond</title>
+<meta name="description" content="A parcel-level fiscal impact analysis of Richmond, Virginia: how the city's FY2025 budget distributes across all 76,667 tax parcels, and what that does and does not tell you.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">SPFIA <span>/ Richmond</span></a>
+    <nav>
+      <a href="#mechanism">How to read it</a>
+      <a href="#findings">Findings</a>
+      <a href="#limits">Limits</a>
+      <a href="map.html">Map</a>
+      <a href="cos3d.html">Cost in 3D</a>
+      <a href="#reproduce">Reproduce</a>
+    </nav>
+    <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">☾</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero prose">
+    <p class="kicker">Spatial Parcel Fiscal Impact Analysis</p>
+    <h1>What Richmond's budget looks like when you spread it over the land</h1>
+    <p class="lede">
+      SPFIA takes the City of Richmond's adopted FY2025 budget as a fixed total
+      and distributes every revenue and expenditure line down to individual tax
+      parcels. The result is a per-parcel ledger for all 76,667 parcels in the
+      city, reconciled line by line to FY2025 actuals.
+    </p>
+    <p>
+      This page explains the method and its limits before it shows you the map,
+      because the map is easy to misread. If you read nothing else, read the
+      next section.
+    </p>
+  </div>
+
+  <!-- ── The mechanism ────────────────────────────────────────────────── -->
+  <section id="mechanism">
+    <p class="eyebrow">Read this first</p>
+    <h2>Revenue follows value. Cost follows people.</h2>
+
+    <div class="mechanism">
+      <p style="margin-bottom:0">
+        Nearly every result here is downstream of one asymmetry in how a city's
+        books work:
+      </p>
+      <div class="eq">
+        <div><b>Revenue</b><span><b>69.5%</b> is allocated by assessed value — the real
+          estate levy and the other value-based taxes.</span></div>
+        <div><b>Expenditure</b><span><b>53.7%</b> is allocated by people and households —
+          schools, human services and the rest of the people-driven lines.</span></div>
+      </div>
+      <p>
+        So a parcel reads as a deficit mainly because <b>its assessed value per
+        resident is low</b>. A single-family house in Richmond crosses from
+        deficit to surplus at roughly <b>$300,000 of assessed value</b> — at a
+        valuation, not at a behaviour.
+      </p>
+      <p style="margin-bottom:0">
+        This model measures <b>the assessment base against the cost
+        structure</b>. It cannot speak to how residents behave, what they
+        contribute, or what they deserve. Where the map shows a deficit cluster
+        in Richmond, it is showing you a map of low assessed value per
+        resident — which in this city is a map of disinvestment, and
+        historically of redlining.
+      </p>
+    </div>
+
+    <div class="callout caution prose">
+      <h3>Two denominators, and they must not be mixed</h3>
+      <p id="denominators" class="loading">Loading figures…</p>
+      <p style="margin-bottom:0">
+        The clean set drops tax-exempt parcels, parcels under 0.001 acres,
+        public service corporations and near-zero-value records. Every
+        cross-sectional claim on this site, and the map, uses the clean set.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Findings ─────────────────────────────────────────────────────── -->
+  <section id="findings">
+    <p class="eyebrow">Findings</p>
+    <h2>The shape of the result</h2>
+    <p class="prose">
+      Figures are computed from the current build and rounded to whole dollars.
+      The tiles and the table below are read from the same summary file the
+      pipeline writes alongside the map.
+    </p>
+
+    <div class="tiles" id="tiles"></div>
+
+    <figure class="figure">
+      <table class="data" id="landuse-table">
+        <caption>
+          Median net fiscal impact per acre, by land use — clean set. Bars are
+          linear and share one scale; the flattening at the bottom of the table
+          is the finding, not a rendering artifact.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Land use</th>
+            <th scope="col">Parcels</th>
+            <th scope="col">% of acres</th>
+            <th scope="col" class="bar-cell">Median net / acre</th>
+            <th scope="col">% in deficit</th>
+          </tr>
+        </thead>
+        <tbody><tr><td colspan="5" class="loading">Loading…</td></tr></tbody>
+      </table>
+      <figcaption>
+        <b>This ordering is stable under every weight the model sweeps.</b> It
+        is unchanged at every tested value of all seven judgment parameters; the
+        largest movement in clean-set net across the whole sweep is $5.4M on
+        $179.0M, or 3.0%. That is a claim about the weights inside an
+        allocator, not about the choice of allocator: changing how police cost
+        and debt service are spread reordered this chart twice. Report medians,
+        not means — the means for the largest apartment classes are carried by
+        a handful of outliers.
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <h3 style="margin-top:2rem">The surplus is extraordinarily concentrated</h3>
+      <div class="tiles" id="concentration"></div>
+      <figcaption>
+        Percentages are shares of <b>gross surplus</b> — the sum of positive
+        parcels only, <span id="gross-surplus">…</span>. Computed against total
+        net they would exceed 100%, which is arithmetically true and
+        rhetorically indefensible.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ── Map entry ────────────────────────────────────────────────────── -->
+  <section id="map-entry">
+    <p class="eyebrow">The map</p>
+    <h2>Every parcel, with its ledger</h2>
+    <p class="prose">
+      The map carries all <span id="map-n">67,656</span> clean-set parcels, in
+      two tabs that run in the order the argument does: <b>revenue per
+      acre</b> — the tax base read at land-use intensity, which is what most
+      value-per-acre maps are really showing — and then <b>net per acre</b>,
+      the same parcels once eleven lines of allocated service cost come out.
+      Switching between them is the finding.
+    </p>
+    <p class="prose">
+      Clicking a parcel opens its full ledger — seven revenue groups and eleven
+      expenditure lines — so you can see <em>why</em> it reads the way it does
+      rather than only <em>that</em> it does. Assessed value per resident is
+      available as a diagnostic layer, so you can check the mechanism above
+      against the deficit pattern yourself.
+    </p>
+    <a class="entry" href="map.html">
+      <span class="strip">
+        <i style="background:var(--div-neg-3)"></i><i style="background:var(--div-neg-2)"></i>
+        <i style="background:var(--div-neg-1)"></i><i style="background:var(--div-zero)"></i>
+        <i style="background:var(--div-pos-1)"></i><i style="background:var(--div-pos-2)"></i>
+        <i style="background:var(--div-pos-3)"></i>
+      </span>
+      <span class="body">
+        <h3>Open the parcel map</h3>
+        <p>
+          Two readings, side by side: what each parcel pays in per acre, then
+          what is left once its allocated service cost comes out. Click any
+          parcel for the full ledger behind both.
+        </p>
+        <span class="go">Open the map →</span>
+      </span>
+    </a>
+    <a class="entry" href="cos3d.html">
+      <span class="strip">
+        <i style="background:var(--seq-1)"></i><i style="background:var(--seq-2)"></i>
+        <i style="background:var(--seq-3)"></i><i style="background:var(--seq-4)"></i>
+        <i style="background:var(--seq-5)"></i><i style="background:var(--seq-6)"></i>
+        <i style="background:var(--seq-7)"></i>
+      </span>
+      <span class="body">
+        <h3>See the cost side in three dimensions</h3>
+        <p>
+          Every parcel extruded by what it costs the city to serve, per acre —
+          so each solid's <em>volume</em> is its whole allocated share of the
+          budget. The cost half of the ledger on its own, before any revenue
+          is subtracted from it.
+        </p>
+        <span class="go">Open the 3D view →</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- ── Limits ───────────────────────────────────────────────────────── -->
+  <section id="limits">
+    <p class="eyebrow">Limits</p>
+    <h2>What this model gets wrong, stated plainly</h2>
+    <p class="prose">
+      These are not caveats added after the fact. Each is a known property of
+      the method, and two of them are visible in the map.
+    </p>
+
+    <dl class="limits">
+      <dt>The modeled budget is in surplus by construction.</dt>
+      <dd>
+        The eleven modeled expenditure lines do not cover the whole FY2025
+        budget, so the all-parcel total comes out positive by design. Read every
+        result here as a statement about the <em>distribution</em> of fiscal
+        impact across land, never as a claim that any class of property
+        literally pays for the city.
+      </dd>
+
+      <dt>Vacant land's result is a property of the allocators, not of the land.</dt>
+      <dd>
+        Share-of-budget allocation has no cost-of-existence term, so a parcel
+        charged for little service <em>must</em> show a surplus. Under
+        allocators that charged vacant land almost nothing — police cost spread
+        within a dispatch zone by assessed value, debt service by building
+        value, capital projects by assessed value — 73.6% of vacant parcels showed
+        non-negative net, and that was an accounting identity rather than a
+        finding. Charging police by land area and splitting debt service and
+        capital projects between land and building value took the same
+        parcels to 26.1%; crediting them their share of the state's
+        per-lane-mile street maintenance payment, which arrives by road
+        frontage, brought them back to 41.2%. Charging debt service wholly to
+        land value, and no longer crediting empty commercial and industrial
+        lots with business revenue, puts them at <b>24.8%</b> today. Nothing
+        about the land changed. This is the clearest demonstration of why average-cost fiscal analysis, the
+        standard practice in this field, reports whatever its allocators were
+        built to charge for.
+      </dd>
+
+      <dt>Value per acre is a good proxy for revenue and a bad proxy for net.</dt>
+      <dd>
+        Ranking parcels by assessed value per acre reproduces 89.8% of their
+        ordering by revenue per acre, 63.7% by expenditure per acre, and only
+        39.3% by net per acre, because value largely cancels out of the
+        difference. Only 25.7% of parcels fall in the same decile on value per
+        acre and net per acre. These are rank correlations, which is the
+        measure the claim needs: per-acre values span orders of magnitude, and
+        a correlation on the raw numbers is carried by a few extreme parcels
+        (it would read 90.4% for net). <code>spfia diagnose
+        variance_explained</code> prints both. Value-per-acre maps are
+        routinely read as maps of fiscal productivity; on this data those are
+        different maps for three parcels in four. Both layers are on the map so
+        you can see it.
+      </dd>
+
+      <dt>The budget is FY2025; the assessment roll is 2026.</dt>
+      <dd>
+        76,604 of 76,667 parcels carry an assessment date of 2026-01-01. Because
+        every value-based line is allocated as a <em>share</em> of citywide
+        assessed value, a uniform revaluation cancels out exactly. What does not
+        cancel is <em>differential</em> revaluation — parcels that moved
+        relative to each other between the two rolls. That magnitude is not
+        measurable without the FY2025 roll, and has not been measured.
+      </dd>
+
+      <dt>Average-cost allocation is a choice with known limits.</dt>
+      <dd>
+        The model distributes a fixed budget by per-unit averages rather than
+        pricing marginal service cost — a hybrid of the Per Capita Multiplier
+        and Proportional Valuation methods in Burchell and Listokin's
+        <cite>Fiscal Impact Handbook</cite>. The handbook names exactly the
+        limitation this model hits: average costing does not account for excess
+        or deficient capacity.
+      </dd>
+    </dl>
+
+    <div class="callout caution">
+      <h3>Claims this data does not support</h3>
+      <ul class="plain" style="margin-bottom:0">
+        <li>That any neighborhood or its residents "do not pay for themselves."</li>
+        <li>That density pays monotonically — on medians it does not.</li>
+        <li>That a parcel's deficit reflects anything about the people living on it.</li>
+        <li>That commercial property covers the city's costs.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Reproduce ────────────────────────────────────────────────────── -->
+  <section id="reproduce">
+    <p class="eyebrow">Reproduce</p>
+    <h2>Running this for another city</h2>
+    <p class="prose">
+      SPFIA is configuration-driven: a city is described by a single TOML file,
+      and the methodology is city-agnostic. The Richmond configuration is the
+      reference instance.
+    </p>
+    <ul class="plain">
+      <li><code>docs/assumptions.md</code> — the technical appendix: every allocator, threshold and judgment parameter.</li>
+      <li><code>docs/running-richmond.md</code> — reproducing the Richmond build from scratch.</li>
+      <li><code>docs/article-brief.md</code> — every published figure with its filter, denominator and caveat.</li>
+      <li><code>examples/richmond/spfia.toml</code> — the reference configuration.</li>
+    </ul>
+
+    <div class="callout">
+      <h3>What is withheld from the published data</h3>
+      <p id="withheld" class="loading">Loading…</p>
+      <p style="margin-bottom:0">
+        Virginia assessor data is public record, and <code>parcel_id</code> is a
+        public identifier, so any published row can be looked up against the
+        city's own parcel search. That is a deliberate choice rather than an
+        oversight: this is public analysis of public record. No owner name or
+        mailing address is published here.
+      </p>
+    </div>
+  </section>
+
+  <footer class="site">
+    <p>
+      Richmond, Virginia · FY2025 budget actuals · assessment roll 2026-01-01 ·
+      figures generated <span id="generated">—</span>.
+    </p>
+    <p style="margin-bottom:0">
+      Basemap &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+      contributors, tiles by <a href="https://carto.com/attributions">CARTO</a>.
+    </p>
+  </footer>
+</main>
+
+<script type="module">
+import { initTheme, loadSummary, usd, usdShort, num, pct, useLabel }
+  from "./assets/common.js";
+
+initTheme();
+
+const el = (id) => document.getElementById(id);
+
+function tile(label, value, note) {
+  return `<div class="tile">
+    <div class="label">${label}</div>
+    <div class="value tnum">${value}</div>
+    <div class="note">${note}</div>
+  </div>`;
+}
+
+loadSummary().then((s) => {
+  const clean = s.denominators.clean_set;
+  const all = s.denominators.all_parcels;
+  const cs = s.clean_set;
+
+  el("generated").textContent = s.generated;
+  el("map-n").textContent = num(clean.n);
+  el("gross-surplus").textContent = usdShort(cs.gross_surplus);
+
+  el("denominators").classList.remove("loading");
+  el("denominators").innerHTML =
+    `<b>All parcels</b> — ${num(all.n)} parcels, net ${usdShort(all.net)}. ` +
+    `Use for ${all.use_for}.<br>` +
+    `<b>Clean set</b> — ${num(clean.n)} parcels, net ${usdShort(clean.net)}. ` +
+    `Use for ${clean.use_for}.`;
+
+  el("withheld").classList.remove("loading");
+  el("withheld").innerHTML =
+    `The publication step drops every identity column before anything is ` +
+    `written: <code>${s.withheld_columns.join("</code>, <code>")}</code>. ` +
+    `The analysis never uses them; they survive upstream only because the ` +
+    `assessor file is passed through.`;
+
+  el("tiles").innerHTML = [
+    tile("Clean set", num(clean.n), "parcels carrying the analysis"),
+    tile("Net fiscal impact", usdShort(clean.net), "clean set, FY2025"),
+    tile("In deficit", pct(cs.pct_in_deficit), `${num(Math.round(clean.n * cs.pct_in_deficit / 100))} parcels`),
+    tile("Median net / acre", usd(cs.median_net_per_acre), "clean set"),
+    tile("Gross deficit", usdShort(cs.gross_deficit), "negative parcels only"),
+    tile("Land analysed", `${num(cs.total_acres)}`, "acres"),
+  ].join("");
+
+  const c = cs.concentration;
+  el("concentration").innerHTML = [
+    ["Top 1%", c.top_1pct], ["Top 5%", c.top_5pct], ["Top 10%", c.top_10pct],
+  ].map(([label, d]) =>
+    tile(label, pct(d.pct_of_gross_surplus),
+         `${num(d.parcels)} parcels · ${usdShort(d.net)}`)
+  ).join("");
+
+  // Bar table — one hue, linear scale, every row directly labelled because the
+  // 450x range makes the small bars unreadable without it.
+  const rows = (s.by_land_use || []).filter((r) => r.parcels >= 20);
+  const max = Math.max(...rows.map((r) => Math.abs(r.median_net_per_acre)), 1);
+  document.querySelector("#landuse-table tbody").innerHTML = rows.map((r) => {
+    const v = r.median_net_per_acre;
+    const w = Math.max(2, (Math.abs(v) / max) * 100);
+    return `<tr>
+      <td>${useLabel(r.land_use)}</td>
+      <td class="tnum">${num(r.parcels)}</td>
+      <td class="tnum">${pct(r.pct_of_acres)}</td>
+      <td class="bar-cell">
+        <div class="bar-track">
+          <span class="bar${v < 0 ? " neg" : ""}" style="width:${w}%"></span>
+          <span class="bar-value tnum">${usd(v)}</span>
+        </div>
+      </td>
+      <td class="tnum">${pct(r.pct_in_deficit)}</td>
+    </tr>`;
+  }).join("");
+}).catch((err) => {
+  for (const node of document.querySelectorAll(".loading")) {
+    node.textContent = "Could not load data/summary.json — run " +
+      "`spfia diagnose publish_web` to generate it.";
+  }
+  console.error(err);
+});
+</script>
+</body>
+</html>

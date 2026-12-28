@@ -1,0 +1,185 @@
+/* SPFIA — the 3D cost-of-service view.
+ *
+ * Shell only. Everything inside #map is kepler's own chrome, which carries its
+ * own theme; this file styles the band above it and the loading state, using
+ * the same tokens as the rest of the site so the two do not look like
+ * different projects.
+ *
+ * The page is stamped data-theme="dark" in the markup rather than following
+ * the OS preference: the basemap is Carto DarkMatter and the sequential ramp
+ * is the dark-mode set, which runs dark-to-light. A light shell above a dark
+ * map would put the two halves of the same scale on opposite backgrounds.
+ */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--surface-page);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── The band ───────────────────────────────────────────────────────────── */
+
+.bar {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--rule);
+}
+
+.bar-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.back {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.35rem;
+  background: var(--surface-2);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: 1rem;
+  line-height: 1;
+}
+.back:hover { background: var(--surface-sunk); color: var(--ink-primary); }
+
+.bar h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* The mechanism sentence is on screen at every zoom, which is a framing
+ * requirement from docs/publication-plan.md §5 and not decoration: a cost map
+ * without its mechanism reads as a verdict on the people who live there. */
+.mech {
+  margin: 0.2rem 0 0;
+  max-width: 62ch;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.how {
+  flex: none;
+  margin-left: auto;
+  padding: 0.4rem 0.7rem;
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--ink-primary);
+  background: var(--surface-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+.how:hover { background: var(--surface-sunk); }
+
+/* ── The notes drawer ───────────────────────────────────────────────────── */
+
+.notes {
+  flex: none;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--rule);
+  overflow-y: auto;
+  max-height: 55vh;
+}
+
+.notes-inner {
+  max-width: 54rem;
+  padding: 1rem 1rem 1.2rem 3.65rem;
+}
+
+.notes h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.notes p {
+  margin: 0 0 0.65rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.muted { color: var(--ink-secondary); }
+.small { font-size: 0.78rem; }
+
+/* ── The map ────────────────────────────────────────────────────────────── */
+
+.map {
+  flex: 1 1 auto;
+  position: relative;
+  min-height: 0;
+  background: #0b0b0b;   /* kepler's own canvas colour, so no flash on load */
+}
+
+.kepler {
+  position: absolute;
+  inset: 0;
+}
+
+.status {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+  padding: 1rem;
+  background: var(--surface-page);
+}
+
+.status p { margin: 0; font-size: 0.85rem; }
+
+/* `display: flex` above would otherwise beat the `hidden` attribute, and the
+ * finished map would sit behind an opaque loading panel for ever. */
+.status[hidden] { display: none; }
+
+.spinner {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-bottom: 0.5rem;
+  border: 2px solid var(--rule-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; border-top-color: var(--rule-strong); }
+}
+
+.status[data-state="error"] .spinner { display: none; }
+.status[data-state="error"] #status-text { color: var(--div-neg-2); }
+
+@media (max-width: 40rem) {
+  .mech { font-size: 0.74rem; }
+  .bar h1 { font-size: 0.9rem; }
+  .notes-inner { padding-left: 1rem; }
+}

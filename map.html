@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPFIA — Richmond parcel map</title>
+<meta name="description" content="Every tax parcel in Richmond, Virginia, with its allocated share of the FY2025 budget: revenue, expenditure, and net fiscal impact.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="index.html">SPFIA <span>/ Richmond</span></a>
+      <nav>
+        <a href="index.html#mechanism">How to read it</a>
+        <a href="index.html#findings">Findings</a>
+        <a href="index.html#limits">Limits</a>
+        <a href="map.html" aria-current="page">Map</a>
+        <a href="cos3d.html">Cost in 3D</a>
+      </nav>
+      <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">☾</button>
+    </div>
+  </header>
+
+  <!-- The mechanism sentence is part of the viewer, not a disclaimer under it.
+       docs/publication-plan.md §5 requires it on screen at all times. -->
+  <div class="mechanism-bar">
+    <span>
+      <b>Revenue is allocated by assessed value; expenditure by population and
+      land area.</b>
+      A parcel reads as a deficit mainly because its assessed value is low
+      against the residents and the ground it accounts for — not because of
+      anything about the people on it.
+    </span>
+    <a href="index.html#mechanism">How to read this map →</a>
+  </div>
+
+  <!-- The two readings, in the order the argument runs: what a parcel pays in,
+       then what is left once its allocated service cost comes out. -->
+  <nav class="viewtabs" role="tablist" aria-label="Analysis view">
+    <button class="viewtab" role="tab" data-view="revenue"
+            id="viewtab-revenue" aria-selected="true" tabindex="0">
+      <span class="t-step">1</span>
+      <span class="t-text">
+        <span class="t-label">Revenue per acre</span>
+        <span class="t-sub">What the parcel pays in</span>
+      </span>
+    </button>
+    <button class="viewtab" role="tab" data-view="net_per_acre"
+            id="viewtab-net_per_acre" aria-selected="false" tabindex="-1">
+      <span class="t-step">2</span>
+      <span class="t-text">
+        <span class="t-label">Net per acre</span>
+        <span class="t-sub">After service cost</span>
+      </span>
+    </button>
+  </nav>
+
+  <div class="map-wrap">
+    <div id="map" tabindex="0" role="application"
+         aria-label="Interactive parcel map of Richmond fiscal impact"></div>
+
+    <div class="map-status" id="map-status">Loading…</div>
+    <div class="hover-tip" id="hover-tip" hidden></div>
+
+    <button class="panel-toggle" id="panel-toggle">Hide layers</button>
+
+    <!-- ── Controls and legend ──────────────────────────────────────────── -->
+    <section class="panel panel-controls" id="panel-controls"
+             data-collapsed="false" aria-label="Layers and legend">
+      <div class="panel-head"><h2 id="panel-title">Revenue per acre</h2></div>
+      <div class="panel-body">
+
+        <p class="layer-blurb" id="layer-blurb"></p>
+
+        <div class="field legend">
+          <span class="field-label" id="legend-unit">Dollars per acre</span>
+          <div id="legend"></div>
+          <p class="legend-note" id="layer-caveat"></p>
+        </div>
+
+        <div class="field">
+          <label for="diagnostic-select">Diagnostic layer</label>
+          <select id="diagnostic-select"></select>
+          <p class="legend-note" id="diagnostic-note"></p>
+        </div>
+
+        <div class="field">
+          <label for="class-filter">Filter by land use</label>
+          <select id="class-filter"></select>
+        </div>
+
+        <div class="field" id="neighborhood-controls">
+          <label for="neighborhood-mode">Neighborhood overlay</label>
+          <select id="neighborhood-mode">
+            <option value="off">Off</option>
+            <option value="outline">Boundaries and names</option>
+            <option value="shaded">Shaded by net per acre</option>
+          </select>
+          <select id="neighborhood-jump" style="margin-top:0.4rem"></select>
+          <p class="legend-note" id="neighborhood-note"></p>
+        </div>
+
+        <div class="field">
+          <label for="parcel-search">Find a parcel ID</label>
+          <input type="search" id="parcel-search" placeholder="e.g. C0040185010"
+                 autocomplete="off" spellcheck="false">
+          <p class="legend-note" id="search-note"></p>
+        </div>
+
+        <p class="legend-note" style="border-top:1px solid var(--rule);padding-top:0.7rem">
+          Click any parcel for its full ledger. Figures are the parcel's share of
+          Richmond's FY2025 budget, rounded to whole dollars. Owner names and
+          addresses are not published here.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Parcel detail ────────────────────────────────────────────────── -->
+    <section class="panel panel-detail" id="panel-detail" hidden
+             aria-label="Parcel ledger">
+      <div class="panel-head">
+        <h2>Parcel ledger</h2>
+        <button class="panel-close" id="detail-close" aria-label="Close">✕</button>
+      </div>
+      <div class="panel-body" id="detail-content"></div>
+    </section>
+  </div>
+</div>
+
+<!-- Vendored and pinned rather than loaded from a CDN: this site is meant to
+     stay readable after a DOI is minted against it, and a CDN path that moves
+     or disappears would break the map years from now. See vendor/README.md. -->
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/pmtiles.js"></script>
+<script type="module" src="assets/map.js"></script>
+</body>
+</html>

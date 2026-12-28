@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost of service, parcel by parcel — SPFIA Richmond</title>
+<meta name="description" content="Every parcel in Richmond extruded by what it costs the city to serve, per acre — so each prism's volume is the parcel's whole allocated share of the FY2025 budget.">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/cos3d.css">
+
+<!-- Kepler.gl and its peers. Pinned versions, loaded from unpkg rather than
+     vendored: the kepler bundle alone is 15 MB, and web/vendor/ exists to keep
+     this site reproducible without putting that much generated-looking binary
+     into git history for ever. The trade-off is that this one page, unlike
+     map.html, needs a network connection. See web/vendor/README.md. -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/redux@4.2.1/dist/redux.min.js"></script>
+<script src="https://unpkg.com/react-redux@8.1.3/dist/react-redux.min.js"></script>
+<script src="https://unpkg.com/styled-components@6.1.8/dist/styled-components.min.js"></script>
+<script src="https://unpkg.com/kepler.gl@3.2.6/umd/keplergl.min.js"></script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-main">
+    <a class="back" href="index.html" title="Back to the method">←</a>
+    <div>
+      <h1>What each parcel costs Richmond to serve</h1>
+      <p class="mech">
+        Revenue follows value; cost follows people. This view shows only the
+        cost side — a parcel's allocated share of the FY2025 operating budget,
+        not a bill it receives and not its taxes.
+      </p>
+    </div>
+  </div>
+  <button class="how" type="button" aria-expanded="false" aria-controls="notes">
+    How to read it
+  </button>
+</header>
+
+<section id="notes" class="notes" hidden>
+  <div class="notes-inner">
+    <h2>How to read it</h2>
+    <p>
+      <strong>Height is cost of service per acre, so each prism's volume is
+      dollars.</strong> A parcel's footprint is its acreage; extruding it by
+      dollars-per-acre makes the solid above it the parcel's whole allocated
+      cost. Extruding by the total instead would stand a quarter-acre bungalow
+      as tall as the four-acre apartment complex that costs four times as much.
+      Colour carries the same per-acre figure, in eight quantile classes, so a
+      parcel's class is its rank among the city's acres.
+    </p>
+    <p id="cap-note" class="muted">—</p>
+    <p id="scale-note" class="muted">—</p>
+    <p class="muted">
+      Click a parcel for its ledger: the eleven budget lines that add to its
+      cost. Every one is a share of a citywide total apportioned by this
+      project's allocators, not a figure the city publishes per parcel. The
+      panel on the left is kepler's own — the height and colour fields can be
+      switched there to revenue or net per acre, which are carried in the same
+      table.
+    </p>
+  </div>
+</section>
+
+<main class="map">
+  <div id="kepler" class="kepler"></div>
+  <div id="status" class="status">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="status-text">Loading the parcel table…</p>
+    <p id="status-detail" class="muted small">The first frame takes a few
+      seconds.</p>
+  </div>
+</main>
+
+<script type="module" src="assets/cos3d.js"></script>
+</body>
+</html>

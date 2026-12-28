@@ -1,0 +1,128 @@
+/* SPFIA publication site — design tokens.
+ *
+ * Colour roles only. Every value here is either from the project's validated
+ * palette or was checked against it; the diverging arms in particular were run
+ * through a CVD validator rather than chosen by eye. See assets/README.md.
+ *
+ * Dark values are declared twice on purpose: once under the OS preference,
+ * once under an explicit [data-theme] stamp, so a reader's toggle wins either
+ * way.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces and ink */
+  --surface-page: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --surface-2: #f3f2ee;
+  --surface-sunk: #eeede8;
+  --ink-primary: #0b0b0b;
+  --ink-secondary: #52514e;
+  --ink-muted: #898781;
+  --rule: #e1e0d9;
+  --rule-strong: #c3c2b7;
+  --ring: rgba(11, 11, 11, 0.10);
+  --shadow: 0 1px 2px rgba(11, 11, 11, 0.05), 0 8px 24px rgba(11, 11, 11, 0.07);
+
+  /* Diverging scale — polarity of net fiscal impact.
+   * Warm arm = deficit, cool arm = surplus, neutral grey at the midpoint.
+   * Cross-arm pairs clear the CVD and normal-vision floors; within-arm steps
+   * are a continuous ramp and are read off the legend, not by identity. */
+  --div-neg-3: #8f2321;
+  --div-neg-2: #d94a48;
+  --div-neg-1: #ec837e;
+  --div-zero:  #f0efec;
+  --div-pos-1: #6da7ec;
+  --div-pos-2: #2a78d6;
+  --div-pos-3: #184f95;
+
+  /* Sequential scale — magnitude, one hue, low to high */
+  --seq-1: #cde2fb;
+  --seq-2: #9ec5f4;
+  --seq-3: #6da7ec;
+  --seq-4: #3987e5;
+  --seq-5: #256abf;
+  --seq-6: #184f95;
+  --seq-7: #0d366b;
+
+  /* Accent used for interactive chrome, not for data */
+  --accent: #2a78d6;
+  --accent-ink: #ffffff;
+
+  /* No-data */
+  --nodata: #d8d7d0;
+
+  --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --maxw: 44rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface-page: #0d0d0d;
+    --surface-1: #1a1a19;
+    --surface-2: #232321;
+    --surface-sunk: #121211;
+    --ink-primary: #f0efec;
+    --ink-secondary: #c3c2b7;
+    --ink-muted: #898781;
+    --rule: #2c2c2a;
+    --rule-strong: #383835;
+    --ring: rgba(255, 255, 255, 0.10);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.5);
+
+    --div-neg-3: #f0938f;
+    --div-neg-2: #e34948;
+    --div-neg-1: #a8322e;
+    --div-zero:  #383835;
+    --div-pos-1: #1c5cab;
+    --div-pos-2: #3987e5;
+    --div-pos-3: #86b6ef;
+
+    --seq-1: #104281;
+    --seq-2: #184f95;
+    --seq-3: #256abf;
+    --seq-4: #2a78d6;
+    --seq-5: #3987e5;
+    --seq-6: #86b6ef;
+    --seq-7: #cde2fb;
+
+    --accent: #3987e5;
+    --nodata: #2c2c2a;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-page: #0d0d0d;
+  --surface-1: #1a1a19;
+  --surface-2: #232321;
+  --surface-sunk: #121211;
+  --ink-primary: #f0efec;
+  --ink-secondary: #c3c2b7;
+  --ink-muted: #898781;
+  --rule: #2c2c2a;
+  --rule-strong: #383835;
+  --ring: rgba(255, 255, 255, 0.10);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  --div-neg-3: #f0938f;
+  --div-neg-2: #e34948;
+  --div-neg-1: #a8322e;
+  --div-zero:  #383835;
+  --div-pos-1: #1c5cab;
+  --div-pos-2: #3987e5;
+  --div-pos-3: #86b6ef;
+
+  --seq-1: #104281;
+  --seq-2: #184f95;
+  --seq-3: #256abf;
+  --seq-4: #2a78d6;
+  --seq-5: #3987e5;
+  --seq-6: #86b6ef;
+  --seq-7: #cde2fb;
+
+  --accent: #3987e5;
+  --nodata: #2c2c2a;
+}

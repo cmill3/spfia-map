@@ -1,0 +1,290 @@
+/* Map page — app shell. The page is a single screen: masthead, a mechanism bar
+ * that never scrolls away, and the map with two panels over it. */
+
+html, body { height: 100%; overflow: hidden; }
+
+.app {
+  display: flex; flex-direction: column; height: 100dvh;
+}
+
+/* ── The mechanism bar — a build requirement, not a footnote ─────────────── */
+
+.mechanism-bar {
+  background: var(--surface-2); border-bottom: 1px solid var(--rule);
+  padding: 0.5rem 1.25rem; font-size: 0.855rem; color: var(--ink-secondary);
+  display: flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap;
+  z-index: 15;
+}
+.mechanism-bar b { color: var(--ink-primary); font-weight: 620; }
+.mechanism-bar a { white-space: nowrap; }
+
+/* ── View tabs — the viewer's primary axis ──────────────────────────────── */
+
+.viewtabs {
+  display: flex; gap: 0; background: var(--surface-1);
+  border-bottom: 1px solid var(--rule); z-index: 14; flex: none;
+  overflow-x: auto; scrollbar-width: none;
+}
+.viewtabs::-webkit-scrollbar { display: none; }
+
+.viewtab {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 0.6rem;
+  font: inherit; text-align: left; cursor: pointer;
+  background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: 0.6rem 1.15rem; color: var(--ink-secondary);
+  transition: color .12s, border-color .12s, background .12s;
+}
+.viewtab:hover { background: var(--surface-2); color: var(--ink-primary); }
+.viewtab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.viewtab .t-step {
+  display: grid; place-items: center; flex: none;
+  width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  font-size: 0.74rem; font-weight: 680;
+  background: var(--surface-sunk); color: var(--ink-muted);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+.viewtab .t-text { display: flex; flex-direction: column; min-width: 0; }
+.viewtab .t-label { font-size: 0.92rem; font-weight: 620; letter-spacing: -0.01em; }
+.viewtab .t-sub { font-size: 0.76rem; color: var(--ink-muted); }
+
+.viewtab[aria-selected="true"] {
+  color: var(--ink-primary); border-bottom-color: var(--accent);
+}
+.viewtab[aria-selected="true"] .t-step {
+  background: var(--accent); color: var(--accent-ink); box-shadow: none;
+}
+.viewtab[aria-selected="true"] .t-sub { color: var(--ink-secondary); }
+
+/* A diagnostic layer overrides the tab, so the strip stops claiming to be the
+   active reading rather than silently disagreeing with the map. */
+.viewtabs[data-overridden="true"] .viewtab[aria-selected="true"] {
+  border-bottom-color: var(--rule-strong); color: var(--ink-secondary);
+}
+.viewtabs[data-overridden="true"] .viewtab[aria-selected="true"] .t-step {
+  background: var(--surface-sunk); color: var(--ink-muted);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+/* ── Map canvas ─────────────────────────────────────────────────────────── */
+
+.map-wrap { position: relative; flex: 1; min-height: 0; }
+#map { position: absolute; inset: 0; background: var(--surface-sunk); }
+#map:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.maplibregl-ctrl-attrib { font-size: 10px; }
+
+/* ── Panels ─────────────────────────────────────────────────────────────── */
+
+.panel {
+  position: absolute; z-index: 10;
+  background: var(--surface-1); border: 1px solid var(--rule);
+  border-radius: 10px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+}
+
+.panel-controls {
+  top: 0.85rem; left: 0.85rem; width: 19.5rem;
+  max-height: calc(100% - 1.7rem);
+}
+.panel-detail {
+  top: 0.85rem; right: 0.85rem; width: 23rem;
+  max-height: calc(100% - 1.7rem);
+}
+.panel[hidden] { display: none; }
+
+.panel-head {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--rule); flex: none;
+}
+.panel-head h2 { font-size: 0.82rem; margin: 0; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--ink-secondary); font-weight: 650; }
+.panel-body { padding: 0.85rem; overflow: auto; overscroll-behavior: contain; }
+
+.panel-close {
+  margin-left: auto; border: 0; background: none; cursor: pointer;
+  color: var(--ink-muted); font-size: 1.1rem; line-height: 1;
+  padding: 0.15rem 0.3rem; border-radius: 4px;
+}
+.panel-close:hover { background: var(--surface-2); color: var(--ink-primary); }
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+
+.field { margin-bottom: 0.9rem; }
+.field > label, .field > .field-label {
+  display: block; font-size: 0.73rem; font-weight: 650; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink-secondary); margin-bottom: 0.3rem;
+}
+
+select, input[type="search"] {
+  width: 100%; font: inherit; font-size: 0.88rem; padding: 0.38rem 0.5rem;
+  border: 1px solid var(--rule-strong); border-radius: 6px;
+  background: var(--surface-1); color: var(--ink-primary);
+}
+select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent);
+}
+
+.layer-blurb {
+  font-size: 0.8rem; color: var(--ink-secondary); margin: 0.4rem 0 0;
+}
+
+.checkrow {
+  display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem;
+  color: var(--ink-primary); cursor: pointer; padding: 0.15rem 0;
+}
+.checkrow input { accent-color: var(--accent); margin: 0; }
+
+/* ── Legend ─────────────────────────────────────────────────────────────── */
+
+.legend { margin: 0; }
+.legend-scale { display: flex; gap: 2px; margin-bottom: 0.3rem; }
+.legend-scale i {
+  flex: 1; height: 12px; border-radius: 2px;
+}
+.legend-ticks {
+  display: flex; justify-content: space-between;
+  font-size: 0.7rem; color: var(--ink-muted); font-variant-numeric: tabular-nums;
+}
+.legend-rows { display: grid; gap: 0.2rem; }
+.legend-rows .row {
+  display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem;
+  font-variant-numeric: tabular-nums; color: var(--ink-secondary);
+}
+.legend-rows .row i {
+  width: 14px; height: 14px; border-radius: 3px; flex: none;
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+.legend-note {
+  font-size: 0.74rem; color: var(--ink-muted); margin: 0.5rem 0 0;
+}
+
+/* ── Parcel detail ──────────────────────────────────────────────────────── */
+
+.parcel-id { font-size: 1.02rem; font-weight: 650; letter-spacing: -0.01em; }
+.parcel-sub { font-size: 0.84rem; color: var(--ink-secondary); margin: 0.1rem 0 0.9rem; }
+
+.verdict {
+  border: 1px solid var(--rule); border-radius: 8px; padding: 0.7rem 0.8rem;
+  margin-bottom: 0.9rem; background: var(--surface-2);
+}
+.verdict .v-label {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--ink-secondary); font-weight: 650;
+}
+.verdict .v-value {
+  font-size: 1.5rem; font-weight: 660; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; margin: 0.15rem 0;
+}
+.verdict .v-note { font-size: 0.78rem; color: var(--ink-muted); }
+
+/* Revenue against expenditure, on one shared scale — the "why" at a glance */
+.ledger-compare { display: grid; gap: 0.4rem; margin-bottom: 0.9rem; }
+.ledger-compare .cmp { display: grid; grid-template-columns: 4.6rem 1fr auto; gap: 0.5rem;
+  align-items: center; font-size: 0.8rem; }
+.ledger-compare .cmp span:first-child { color: var(--ink-secondary); }
+.ledger-compare .cmp .track { background: var(--surface-sunk); border-radius: 4px; height: 12px; }
+.ledger-compare .cmp .track i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.ledger-compare .cmp b { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+table.ledger { width: 100%; border-collapse: collapse; font-size: 0.82rem;
+  font-variant-numeric: tabular-nums; }
+table.ledger th[scope="colgroup"] {
+  text-align: left; font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--ink-secondary); font-weight: 650;
+  padding: 0.75rem 0 0.3rem; border-bottom: 1px solid var(--rule-strong);
+}
+table.ledger td { padding: 0.25rem 0; border-bottom: 1px solid var(--rule); }
+table.ledger td:last-child { text-align: right; }
+table.ledger tr.total td {
+  font-weight: 650; border-bottom: 2px solid var(--rule-strong);
+  color: var(--ink-primary); padding-top: 0.4rem;
+}
+table.ledger tr.zero td { color: var(--ink-muted); }
+
+.attr-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 0.75rem;
+  margin: 0.9rem 0 0; font-size: 0.82rem;
+}
+.attr-grid div { min-width: 0; }
+.attr-grid dt { color: var(--ink-secondary); font-size: 0.75rem; }
+.attr-grid dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 560;
+  overflow-wrap: anywhere; }
+
+.detail-foot {
+  font-size: 0.76rem; color: var(--ink-muted); margin: 1rem 0 0;
+  padding-top: 0.75rem; border-top: 1px solid var(--rule);
+}
+
+.hint { font-size: 0.86rem; color: var(--ink-secondary); }
+
+/* ── Hover tooltip ──────────────────────────────────────────────────────── */
+
+.hover-tip {
+  position: absolute; z-index: 12; pointer-events: none;
+  background: var(--surface-1); border: 1px solid var(--rule-strong);
+  border-radius: 6px; box-shadow: var(--shadow);
+  padding: 0.35rem 0.55rem; font-size: 0.78rem; max-width: 15rem;
+  font-variant-numeric: tabular-nums; color: var(--ink-primary);
+}
+.hover-tip b { display: block; font-weight: 620; }
+.hover-tip span { color: var(--ink-secondary); }
+.hover-tip[hidden] { display: none; }
+
+/* ── Status / loading ───────────────────────────────────────────────────── */
+
+.map-status {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 11; background: var(--surface-1); border: 1px solid var(--rule);
+  border-radius: 8px; padding: 0.7rem 1rem; font-size: 0.88rem;
+  box-shadow: var(--shadow); color: var(--ink-secondary); max-width: 24rem;
+}
+.map-status[hidden] { display: none; }
+
+/* Sits above the sheets, so it can always close them. */
+.panel-toggle {
+  position: absolute; z-index: 14; bottom: 0.85rem; left: 0.85rem;
+  display: none; font: inherit; font-size: 0.85rem; font-weight: 600;
+  padding: 0.45rem 0.8rem; border-radius: 8px; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); border: 0;
+  box-shadow: var(--shadow);
+}
+
+/* ── Medium screens: narrower side panels, same shape ────────────────────── */
+
+@media (max-width: 72rem) and (min-width: 56.01rem) {
+  .panel-controls { width: 16.5rem; }
+  .panel-detail { width: 19.5rem; }
+}
+
+/* ── Narrow screens: panels become bottom sheets ─────────────────────────── */
+
+@media (max-width: 56rem) {
+  .panel-controls, .panel-detail {
+    top: auto; bottom: 0; left: 0; right: 0; width: auto;
+    border-radius: 12px 12px 0 0; max-height: 58%;
+  }
+  /* The detail sheet wins when both are open — it is what the reader just
+     asked for by tapping a parcel. */
+  .panel-detail { z-index: 13; }
+  .panel-controls[data-collapsed="true"] { display: none; }
+  .panel-toggle { display: block; }
+  .panel-toggle[data-open="true"] { bottom: calc(58% + 0.85rem); }
+  .mechanism-bar { font-size: 0.8rem; padding: 0.45rem 0.9rem; }
+  .map-wrap { min-height: 18rem; }
+}
+
+/* Keep the sheet toggle clear of the basemap attribution strip. */
+@media (max-width: 40rem) {
+  .panel-toggle { bottom: 2.1rem; }
+  .panel-toggle[data-open="true"] { bottom: calc(58% + 0.85rem); }
+}
+
+/* ── View tabs on narrow screens ─────────────────────────────────────────── */
+
+@media (max-width: 40rem) {
+  .viewtab { flex: 1 1 0; padding: 0.5rem 0.6rem; gap: 0.45rem; }
+  .viewtab .t-label { font-size: 0.85rem; }
+  .viewtab .t-sub { font-size: 0.7rem; }
+  .viewtab .t-step { width: 1.2rem; height: 1.2rem; font-size: 0.68rem; }
+}

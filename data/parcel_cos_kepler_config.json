@@ -1,0 +1,221 @@
+{
+  "version": "v1",
+  "config": {
+    "visState": {
+      "filters": [],
+      "layers": [
+        {
+          "id": "cos",
+          "type": "geojson",
+          "config": {
+            "dataId": "parcel_cos",
+            "label": "Cost of service per acre",
+            "color": [
+              57,
+              135,
+              229
+            ],
+            "highlightColor": [
+              255,
+              255,
+              255,
+              120
+            ],
+            "columns": {
+              "geojson": "geometry"
+            },
+            "isVisible": true,
+            "visConfig": {
+              "opacity": 0.92,
+              "strokeOpacity": 0.8,
+              "thickness": 0.2,
+              "strokeColor": [
+                16,
+                66,
+                129
+              ],
+              "colorRange": {
+                "name": "SPFIA sequential",
+                "type": "sequential",
+                "category": "Custom",
+                "colors": [
+                  "#104281",
+                  "#184f95",
+                  "#256abf",
+                  "#2a78d6",
+                  "#3987e5",
+                  "#86b6ef",
+                  "#cde2fb"
+                ]
+              },
+              "radius": 10,
+              "sizeRange": [
+                0,
+                10
+              ],
+              "radiusRange": [
+                0,
+                50
+              ],
+              "heightRange": [
+                0,
+                900
+              ],
+              "elevationScale": 1,
+              "enableElevationZoomFactor": false,
+              "stroked": false,
+              "filled": true,
+              "enable3d": true,
+              "wireframe": false
+            },
+            "textLabel": []
+          },
+          "visualChannels": {
+            "colorField": {
+              "name": "cos_per_acre",
+              "type": "integer"
+            },
+            "colorScale": "quantile",
+            "strokeColorField": null,
+            "strokeColorScale": "quantile",
+            "sizeField": null,
+            "sizeScale": "linear",
+            "heightField": {
+              "name": "cos_height",
+              "type": "integer"
+            },
+            "heightScale": "linear",
+            "radiusField": null,
+            "radiusScale": "linear"
+          }
+        }
+      ],
+      "interactionConfig": {
+        "tooltip": {
+          "fieldsToShow": {
+            "parcel_cos": [
+              {
+                "name": "parcel_id",
+                "format": null
+              },
+              {
+                "name": "land_use",
+                "format": null
+              },
+              {
+                "name": "neighborhood",
+                "format": null
+              },
+              {
+                "name": "acres",
+                "format": null
+              },
+              {
+                "name": "cos",
+                "format": null
+              },
+              {
+                "name": "cos_per_acre",
+                "format": null
+              },
+              {
+                "name": "rev_per_acre",
+                "format": null
+              },
+              {
+                "name": "net_per_acre",
+                "format": null
+              },
+              {
+                "name": "education_cost",
+                "format": null
+              },
+              {
+                "name": "police_cost",
+                "format": null
+              },
+              {
+                "name": "fire_ems_cost",
+                "format": null
+              },
+              {
+                "name": "public_works_cost",
+                "format": null
+              },
+              {
+                "name": "debt_service_cost",
+                "format": null
+              },
+              {
+                "name": "general_government_cost",
+                "format": null
+              },
+              {
+                "name": "human_services_cost",
+                "format": null
+              },
+              {
+                "name": "culture_recreation_cost",
+                "format": null
+              },
+              {
+                "name": "non_departmental_cost",
+                "format": null
+              },
+              {
+                "name": "capital_projects_cost",
+                "format": null
+              },
+              {
+                "name": "special_revenue_cost",
+                "format": null
+              }
+            ]
+          },
+          "compareMode": false,
+          "compareType": "absolute",
+          "enabled": true
+        },
+        "brush": {
+          "size": 0.5,
+          "enabled": false
+        },
+        "geocoder": {
+          "enabled": false
+        },
+        "coordinate": {
+          "enabled": false
+        }
+      },
+      "layerBlending": "normal",
+      "splitMaps": []
+    },
+    "mapState": {
+      "longitude": -77.49335,
+      "latitude": 37.526144,
+      "zoom": 11.831,
+      "pitch": 55,
+      "bearing": -18,
+      "dragRotate": true,
+      "isSplit": false
+    },
+    "mapStyle": {
+      "styleType": "dark-matter",
+      "topLayerGroups": {},
+      "visibleLayerGroups": {
+        "label": true,
+        "road": true,
+        "border": false,
+        "building": false,
+        "water": true,
+        "land": true
+      },
+      "threeDBuildingColor": [
+        20,
+        20,
+        20
+      ],
+      "mapStyles": {}
+    }
+  }
+}

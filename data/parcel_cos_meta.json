@@ -1,0 +1,48 @@
+{
+  "city": "richmond",
+  "parcels": 67656,
+  "bounds": [
+    -77.60118,
+    37.44957,
+    -77.38552,
+    37.60264
+  ],
+  "parcels_on_roll": 76667,
+  "total_cost_of_service": 732095462,
+  "acres": 23478.7,
+  "cost_per_acre": {
+    "min": 45,
+    "median": 44022,
+    "mean": 31181,
+    "max": 45502688,
+    "breaks": [
+      14872,
+      24400,
+      33726,
+      44022,
+      57053,
+      78037,
+      117626
+    ]
+  },
+  "height": {
+    "field": "cos_height",
+    "cap_percentile": 99.0,
+    "cap_value": 278770,
+    "clipped_parcels": 677,
+    "median_share_of_full_height": 0.1579
+  },
+  "expenditure_lines": [
+    "education_cost",
+    "police_cost",
+    "fire_ems_cost",
+    "public_works_cost",
+    "general_government_cost",
+    "human_services_cost",
+    "culture_recreation_cost",
+    "non_departmental_cost",
+    "debt_service_cost",
+    "capital_projects_cost",
+    "special_revenue_cost"
+  ]
+}
